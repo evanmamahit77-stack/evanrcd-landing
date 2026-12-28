@@ -94,10 +94,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <p class="sub">Real incidents from production, written in the order I work them: what I saw, what I ruled out, what it taught. <em>(Telemetry on this page is labeled replay, not live.)</em></p>
 
     <article class="entry">
+      <div class="when">TOOL<span class="st live"><span class="dot"></span>live · interactive</span></div>
+      <div>
+        <h3><a href="https://evanmamahit77-stack.github.io/dc-academy-public/diagram/nvl72-explorer.html" target="_blank" rel="noopener">NVL72 Rack Explorer</a></h3>
+        <p>Click a tray in a GB200 NVL72 rack → specifications with field context: what each component actually does when it fails. Start here if you want to touch something.</p>
+      </div>
+    </article>
+
+    <article class="entry">
       <div class="when">LAB 01<span class="st live"><span class="dot"></span>done</span></div>
       <div>
         <h3><a href="https://evanmamahit77-stack.github.io/dc-academy-public/labs/lab-01-link-flap" target="_blank" rel="noopener">Link flap in an NVL72 rack</a></h3>
-        <p>Several GPU ports cycling up and down at odd intervals, one rack only. The instinct says swap the switch; the DOM readings say look at the shared trunk first. A short study of why multi-port flaps point at the medium, not the hardware.</p>
+        <p>Several GPU ports cycling up and down at odd intervals, one rack only. The instinct says swap the switch; the DOM readings say look at the shared trunk first.
+        <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--amber);font-size:13.5px">The full story</summary>
+        <p style="margin-top:8px">Multi-port flaps sharing one trunk almost never point at the medium's endpoint — they point at the medium. Reading DOM optics across the affected ports, isolating which legs degrade together, and why the fix was one connector away from an unnecessary switch RMA. Written as a repeatable decision path, not a war story.</p></details></p>
       </div>
     </article>
 
@@ -105,7 +115,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <div class="when">LAB 02<span class="st live"><span class="dot"></span>done</span></div>
       <div>
         <h3><a href="https://evanmamahit77-stack.github.io/dc-academy-public/labs/lab-02-cdu-fault.html" target="_blank" rel="noopener">CDU fault isolation</a></h3>
-        <p>Coolant flow drops gradually on a GB200 rack while supply temperature holds steady — every alarm green, every trend wrong. Working the hypothesis tree from quick-disconnect seating to filter differential pressure, and why step-change vs gradual is the first diagnostic fork in fluid systems.</p>
+        <p>Coolant flow drops gradually on a GB200 rack while supply temperature holds steady — every alarm green, every trend wrong.
+        <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--amber);font-size:13.5px">The full story</summary>
+        <p style="margin-top:8px">Working the hypothesis tree from quick-disconnect seating to filter differential pressure. Why step-change vs gradual is the first diagnostic fork in fluid systems: a step points at mechanical failure, a gradual decline points at contamination accumulating somewhere nobody scheduled an inspection.</p></details></p>
       </div>
     </article>
 
@@ -113,7 +125,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <div class="when">LAB 03<span class="st live"><span class="dot"></span>done</span></div>
       <div>
         <h3><a href="https://evanmamahit77-stack.github.io/dc-academy-public/labs/lab-03-bgp-advertisement.html" target="_blank" rel="noopener">The rack that vanished</a></h3>
-        <p>Every cable green, every GPU healthy — and one rack gone from the fabric map. East-west traffic fine, north-south dead. A short study of BGP as a rack's identity: why a leaf that stops advertising is invisible, and the cross-check between advertised-routes and received-routes that ends vendor debates.</p>
+        <p>Every cable green, every GPU healthy — and one rack gone from the fabric map. East-west fine, north-south dead.
+        <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--amber);font-size:13.5px">The full story</summary>
+        <p style="margin-top:8px">BGP is a rack's identity: a leaf that stops advertising is invisible no matter how healthy its links look. The cross-check between advertised-routes and received-routes that ends vendor debates in one command, and why "the network" is rarely one thing.</p></details></p>
       </div>
     </article>
 
@@ -131,6 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="wrap">
     <h2>DC Academy</h2>
     <p class="sub">A self-authored curriculum from fiber optics to GPU fabric — seven modules, each ending with Feynman checks: if you can't explain it plainly, it isn't learned yet.</p>
+    <p style="font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:-22px;margin-bottom:30px">3 labs published · 7 modules · 30 playbook scenarios — one page at a time, in public.</p>
     <ul class="mods">
       <li><span class="no">01</span>Fiber foundations — optics, transceivers, MPO, DOM</li>
       <li><span class="no">02</span>DC interconnection — DWDM, MMR, carrier handoffs</li>
@@ -161,14 +176,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <div class="when">PRODUCT<span class="st live"><span class="dot"></span>shipped</span></div>
       <div>
         <h3>Dabiko — AI virtual assistant</h3>
-        <p>AI-powered assistant for customer service automation: workflow design, deployment, and iteration in production. The other half of my work — infrastructure keeps AI running; this is AI doing useful work.</p>
-      </div>
-    </div>
-    <div class="entry">
-      <div class="when">TOOL<span class="st live"><span class="dot"></span>live</span></div>
-      <div>
-        <h3><a href="https://evanmamahit77-stack.github.io/dc-academy-public/diagram/nvl72-explorer.html" target="_blank" rel="noopener">NVL72 Rack Explorer</a></h3>
-        <p>Click a tray in a GB200 NVL72 rack → specifications with field context. Built to teach what each component actually does when it fails.</p>
+        <p>AI-powered assistant for customer service automation: workflow design, deployment, and iteration in production. Infrastructure keeps AI running; this is AI doing useful work.</p>
       </div>
     </div>
   </div>
@@ -201,6 +209,8 @@ const lines=[
   'ib-quantum2: 32/32 links up, no flaps 14d',
   'power feed A/B: 2N, load 87.4 kW — stable'
 ];
+const el=document.getElementById('logline');
+let li=0,ci=0,del=false;
 function jakartaClock(){
   return new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Jakarta',hour12:false})+' WIB';
 }
