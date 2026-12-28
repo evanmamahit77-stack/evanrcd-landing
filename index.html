@@ -31,7 +31,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 .hero .logline{font-family:var(--mono);font-size:13px;color:var(--muted);min-height:1.6em;margin-bottom:26px}
 .hero .logline .cursor{display:inline-block;width:8px;height:15px;background:var(--teal);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,7vw,68px);line-height:1.08;letter-spacing:-.01em;margin-bottom:20px;max-width:14em}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5.4vw,54px);line-height:1.12;letter-spacing:-.01em;margin-bottom:20px;max-width:19em}
 .hero .lede{max-width:34em;color:var(--muted);font-size:17.5px;margin-bottom:34px}
 .hero .lede strong{color:var(--ink);font-weight:600}
 .cta{display:inline-block;font-family:var(--mono);font-size:13.5px;padding:12px 24px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);margin-right:14px;margin-bottom:10px;transition:background .2s}
@@ -80,8 +80,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <header class="hero">
   <div class="wrap">
     <p class="logline" id="logline"><span class="cursor"></span></p>
-    <h1>Notes from the rack floor.</h1>
-    <p class="lede">I bring up <strong>NVIDIA GB200/GB300 NVL72 clusters</strong> — liquid-cooled 100+ kW racks, InfiniBand fabric, critical power — at a 17 MW AI facility. Everything I learn gets written down until someone else can use it.</p>
+    <h1>Everything I learn about AI infrastructure becomes a page here.</h1>
+    <p class="lede">By day I bring up <strong>NVIDIA GB200/GB300 NVL72 clusters</strong> — liquid-cooled 100+ kW racks, InfiniBand fabric, critical power — at a 17 MW AI facility. After hours I build AI products. Every incident ends up as a playbook entry, a lab, or a tool you can open.</p>
     <a class="cta" href="https://github.com/evanmamahit77-stack" target="_blank" rel="noopener">GitHub</a>
     <a class="cta quiet" href="#notes">Read the notes</a>
   </div>
@@ -138,9 +138,30 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <section id="about" class="about">
   <div class="wrap">
     <h2>About</h2>
-    <p>I'm Evan — a data center and network infrastructure engineer working at the dense end of the industry. Full bring-up lifecycle for NVL72 racks: power sequencing, POST and firmware validation, InfiniBand Quantum-2 fabric testing, EXFO optical diagnostics, and the liquid cooling chain — CDU, manifolds, quick disconnects.</p>
-    <p>Day to day I sit between the facility owner, the platform team, and OEM vendor engineering — running root-cause investigations on live critical infrastructure until the fix actually lands. Cum Laude Electrical Engineering degree, Ahli K3 Listrik electrical-safety certified. Based in Jakarta, working in English across time zones.</p>
-    <p>One habit holds it together: every incident becomes a playbook entry, every playbook becomes a lab, every lab becomes something another engineer can pick up and use.</p>
+    <p>I'm Evan — an <strong>AI Data Center Reliability Engineer</strong> at Lintasarta, supporting Indosat Ooredoo Hutchison's AI data center: the dense end of the industry. Full bring-up lifecycle for NVL72 racks: power sequencing, POST and firmware validation, InfiniBand Quantum-2 fabric testing, EXFO optical diagnostics, and the liquid cooling chain — CDU, manifolds, quick disconnects.</p>
+    <p>Day to day I sit between the facility owner, the platform team, and OEM vendor engineering — running root-cause investigations on live critical infrastructure until the fix actually lands. Off the floor, I'm an <strong>Automation &amp; AI Engineer</strong> at Dabiko Digital Lab, where I built and shipped an AI-powered assistant for customer service automation. The two jobs share one habit: everything I learn becomes documentation, and the documentation becomes something another engineer can use.</p>
+    <p>Cum Laude Electrical Engineering degree, Ahli K3 Listrik (Ministry of Manpower-licensed electrical safety expert). Based in Jakarta, working in English across time zones.</p>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <h2>Built between incidents</h2>
+    <p class="sub">Small tools and products — the automation side of the same brain.</p>
+    <div class="entry">
+      <div class="when">PRODUCT<span class="st live"><span class="dot"></span>shipped</span></div>
+      <div>
+        <h3>Dabiko — AI virtual assistant</h3>
+        <p>AI-powered assistant for customer service automation: workflow design, deployment, and iteration in production. The other half of my work — infrastructure keeps AI running; this is AI doing useful work.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">TOOL<span class="st live"><span class="dot"></span>live</span></div>
+      <div>
+        <h3><a href="https://evanmamahit77-stack.github.io/dc-academy-public/diagram/nvl72-explorer.html" target="_blank" rel="noopener">NVL72 Rack Explorer</a></h3>
+        <p>Click a tray in a GB200 NVL72 rack → specifications with field context. Built to teach what each component actually does when it fails.</p>
+      </div>
+    </div>
   </div>
 </section>
 
